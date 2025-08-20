@@ -18,7 +18,12 @@ void main() async {
   //WARNING: Ensure that you have the correct screen size before running the app.
   await ScreenUtil.ensureScreenSize();
   await CorePermissionHandler.requestPermissions();
-  await NotificationService().requestPermissions();
+  
+  // Initialize the notification service properly for both debug and release modes
+  final notificationService = NotificationService();
+  await notificationService.initialize();
+  await notificationService.requestPermissions();
+  
   await isUserLoggedIn();
 
   runApp(
